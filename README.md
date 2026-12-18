@@ -33,6 +33,14 @@ la nube o piden una tarjeta de video dedicada. Este proyecto toma otro camino:
 
 La meta no es reemplazar aprender inglés: es que nadie se quede fuera de una conversación mientras aprende.
 
+## Descargar
+
+Baja `subtitulos.exe` de [Releases](https://github.com/Jimbotz/subtitulos-en/releases/latest) y ponlo en una carpeta
+propia: ahí mismo crea `modelos\` e `historial\`. Necesita Windows 10/11 de 64 bits, un CPU con AVX2 (casi cualquiera
+de 2015 en adelante) y el [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe), que la mayoría
+de las PCs ya tiene. El exe no está firmado: si Windows SmartScreen lo detiene, elige *Más información → Ejecutar de
+todas formas*.
+
 ## Cómo se usa
 
 1. Abre `subtitulos.exe`. La primera vez descarga el modelo de reconocimiento (Small, 181 MB) junto al exe.
@@ -185,8 +193,8 @@ Carga en 0.3 s; **100–550 ms por frase** (las cortas, 120–200 ms). Ejemplos 
 - **Solo inglés:** los modelos `.en` convierten cualquier otro idioma en "inglés inventado". Si en la llamada se mezcla
   español, esas líneas salen sin sentido.
 - **Voces encimadas o con mucha música** bajan la precisión; subir la sensibilidad ayuda.
-- **El exe está compilado para el CPU donde se construyó** (`GGML_NATIVE`, por ejemplo AVX-512). Para repartirlo a
-  otras máquinas hay que compilar sin instrucciones nativas.
+- **`cargo build` compila para el CPU donde se construye** (`GGML_NATIVE`, por ejemplo AVX-512). El exe de Releases
+  se compila para AVX2 (ver abajo) para que funcione en otras máquinas.
 - Solo Windows (usa WASAPI loopback y la fuente Segoe de Windows).
 
 ## Compilar
@@ -200,6 +208,13 @@ local, `.herramientas`, ya apuntado desde `.cargo/config.toml`:
 py -m venv .herramientas
 .herramientas\Scripts\pip install cmake libclang
 cargo build --release
+```
+
+Para un exe que funcione en otras PCs (el de Releases), en PowerShell:
+
+```powershell
+$env:GGML_NATIVE='OFF'; $env:GGML_AVX2='ON'; $env:GGML_FMA='ON'; $env:GGML_F16C='ON'; $env:GGML_AVX512='OFF'
+$env:CARGO_TARGET_DIR='target\portable'; cargo build --release
 ```
 
 El ejecutable queda en `target\release\subtitulos.exe` (~32 MB; incluye ONNX Runtime, no necesita DLLs aparte). Los
