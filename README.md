@@ -232,3 +232,8 @@ cargo clippy --release
   por [Xenova](https://huggingface.co/Xenova/opus-mt-en-es).
 - [ONNX Runtime](https://onnxruntime.ai) vía [ort](https://github.com/pykeio/ort),
   [egui/eframe](https://github.com/emilk/egui) y [cpal](https://github.com/RustAudio/cpal).
+
+## Licencia
+
+El código de este repositorio es [MIT](LICENSE). Los modelos que la app descarga tienen sus propias licencias
+(arriba, en Créditos); Opus-MT es CC-BY 4.0 y pide dar crédito a Helsinki-NLP.
