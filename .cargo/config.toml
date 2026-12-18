@@ -1,0 +1,8 @@
+# Herramientas de compilación de whisper-rs-sys (pip install cmake libclang en .herramientas)
+[env]
+LIBCLANG_PATH = { value = ".herramientas/Lib/site-packages/clang/native", relative = true }
+CMAKE = { value = ".herramientas/Lib/site-packages/cmake/data/bin/cmake.exe", relative = true }
+# cmake-rs reemplaza los flags de Release sin /O2 y whisper.cpp queda sin optimizar (~15x más lento).
+# whisper-rs-sys pasa a cmake cualquier variable CMAKE_*.
+CMAKE_C_FLAGS_RELEASE = "/O2 /Ob2 /DNDEBUG /MD"
+CMAKE_CXX_FLAGS_RELEASE = "/O2 /Ob2 /DNDEBUG /MD /utf-8"
